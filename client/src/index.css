@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   TalentSift — Premium Dark Theme
+   Deep Navy + Vibrant Neon Accents
+   =========================== */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0B0F1A;
+    color: #E2E8F0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+
+  /* Custom scrollbar — neon purple accent */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0F1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7F56D9, #B692F6);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #9B7AE6, #B692F6);
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(127, 86, 217, 0.3);
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  /* ========= Glassmorphism Cards ========= */
+  .glass-card {
+    background: rgba(26, 34, 56, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(127, 86, 217, 0.25);
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(127, 86, 217, 0.12),
+      0 0 30px rgba(127, 86, 217, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* ========= Gradient Text Utility ========= */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #7F56D9, #3B82F6, #EC4899);
+    -webkit-background-clip: text;
+  }
+
+  .gradient-text-purple {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #7F56D9, #B692F6);
+    -webkit-background-clip: text;
+  }
+
+  .gradient-text-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #3B82F6, #60A5FA);
+    -webkit-background-clip: text;
+  }
+
+  /* ========= Buttons ========= */
+  .btn-primary {
+    @apply px-6 py-3 text-white font-semibold rounded-xl
+           transition-all duration-300 active:scale-[0.98];
+    background: linear-gradient(135deg, #7F56D9, #3B82F6);
+    box-shadow: 0 4px 20px rgba(127, 86, 217, 0.3), 0 0 0 0 rgba(127, 86, 217, 0);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(127, 86, 217, 0.45), 0 0 60px rgba(127, 86, 217, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 text-gray-200 font-semibold rounded-xl
+           transition-all duration-300 active:scale-[0.98];
+    background: rgba(26, 34, 56, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .btn-secondary:hover {
+    background: rgba(31, 43, 69, 0.9);
+    border-color: rgba(127, 86, 217, 0.2);
+    box-shadow: 0 0 20px rgba(127, 86, 217, 0.08);
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 font-semibold rounded-xl
+           transition-all duration-300 active:scale-[0.98];
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+  .btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.12);
+  }
+
+  /* ========= Form Inputs ========= */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-white
+           placeholder-gray-500 transition-all duration-300;
+    background: rgba(11, 15, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: rgba(127, 86, 217, 0.5);
+    box-shadow: 0 0 0 3px rgba(127, 86, 217, 0.1), 0 0 20px rgba(127, 86, 217, 0.08);
+  }
+
+  /* ========= Badges ========= */
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-active {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.12);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .badge-closed {
+    @apply badge;
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+  }
+  .badge-pending {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.12);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+  }
+  .badge-shortlisted {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.12);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .badge-rejected {
+    @apply badge;
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+  }
+  .badge-onhold {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.12);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+  }
+
+  /* ========= Skeleton Loader ========= */
+  .skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(
+      90deg,
+      rgba(26, 34, 56, 0.6) 25%,
+      rgba(31, 43, 69, 0.8) 50%,
+      rgba(26, 34, 56, 0.6) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  /* ========= Page Container ========= */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  /* ========= Neon Glow Accents ========= */
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #7F56D9, #3B82F6, #EC4899);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .neon-border:hover::after {
+    opacity: 1;
+  }
+
+  /* ========= Gradient Stat Cards ========= */
+  .stat-card-purple {
+    border-left: 3px solid #7F56D9;
+    box-shadow: -4px 0 20px rgba(127, 86, 217, 0.15);
+  }
+  .stat-card-blue {
+    border-left: 3px solid #3B82F6;
+    box-shadow: -4px 0 20px rgba(59, 130, 246, 0.15);
+  }
+  .stat-card-pink {
+    border-left: 3px solid #EC4899;
+    box-shadow: -4px 0 20px rgba(236, 72, 153, 0.15);
+  }
+  .stat-card-orange {
+    border-left: 3px solid #F59E0B;
+    box-shadow: -4px 0 20px rgba(245, 158, 11, 0.15);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(127, 86, 217, 0.5);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+  }
+
+  /* Subtle mesh background */
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 40% 20%, rgba(127, 86, 217, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+  }
+}
+
+/* ==================================
+   LIGHT MODE OVERRIDES
+   These rules cleverly override the inline
+   styles previously hardcoded for dark mode.
+   ================================== */
+html:not(.dark) body,
+html:not(.dark) .bg-navy-950 {
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  background-image: none !important;
+}
+
+html:not(.dark) .bg-mesh {
+  background-image: none !important;
+}
+
+html:not(.dark) .glass-card {
+  background: #FFFFFF !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not(.dark) .input-field {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #1E293B !important;
+}
+
+html:not(.dark) .input-field:focus {
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Smart Inline Color overrides for Light Mode */
+html:not(.dark) *[style*="color: #A1A1AA"],
+html:not(.dark) *[style*="color: rgb(161, 161, 170)"] {
+  color: #64748B !important; /* Soft dark gray */
+}
+
+html:not(.dark) *[style*="color: #FFFFFF"],
+html:not(.dark) *[style*="color: white"],
+html:not(.dark) *[style*="color: rgb(255, 255, 255)"] {
+  color: #0F172A !important; /* Near black text */
+}
+
+/* Ensure Tailwind's text-white utility formats headings correctly in light mode */
+html:not(.dark) h1.text-white,
+html:not(.dark) h2.text-white,
+html:not(.dark) h3.text-white,
+html:not(.dark) p.text-white {
+  color: #0F172A !important;
+}
+
+html:not(.dark) *[style*="color: #6B7280"] {
+  color: #475569 !important;
+}
+
+html:not(.dark) *[style*="color: #E2E8F0"] {
+  color: #334155 !important; 
+}
+
+/* Inline Background Overrides */
+html:not(.dark) *[style*="background: rgba(26, 34, 56"] {
+  background: #FFFFFF !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) *[style*="background: rgba(18, 24, 38"] {
+  background: #F8FAFC !important;
+}
+
+html:not(.dark) *[style*="background: #1A2238"] {
+  background: #F1F5F9 !important;
+}
+
+/* Adjusted Neon Glows for light mode */
+html:not(.dark) .text-glow,
+html:not(.dark) .text-glow-blue,
+html:not(.dark) .text-glow-pink {
+  text-shadow: none !important;
+}
+
+/* Badges for light mode */
+html:not(.dark) .badge-pending,
+html:not(.dark) .badge-onhold {
+  background: rgba(245, 158, 11, 0.1) !important;
+  color: #D97706 !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+html:not(.dark) .badge-active,
+html:not(.dark) .badge-shortlisted {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #059669 !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+html:not(.dark) .badge-closed,
+html:not(.dark) .badge-rejected {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #DC2626 !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Shimmer keyframe (for skeletons) */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
